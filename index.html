@@ -2,127 +2,197 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Übermensch: find what moves your sleep, mood and money</title>
-<meta name="description" content="A private record for iPhone. Log your day in plain words; Übermensch compares sleep, food, mood, body and spending on the device and shows the days behind every link. No account, no ads.">
+<meta name="description" content="A private journal and tracker for iPhone. It compares your sleep, food, mood, body and spending on the device and shows the days behind every link. No account.">
 <link rel="canonical" href="https://yobius.github.io/ubermensch-site/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Übermensch">
 <meta property="og:title" content="Übermensch: find what moves your sleep, mood and money">
 <meta property="og:description" content="A private record for iPhone that shows the days behind every link it finds. No account, no ads. On the App Store in December.">
 <meta property="og:url" content="https://yobius.github.io/ubermensch-site/">
 <meta property="og:image" content="https://yobius.github.io/ubermensch-site/img/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Übermensch on iPhone: a link between short sleep and spending, with the days behind it">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yobius.github.io/ubermensch-site/img/og-cover.png">
-<meta name="theme-color" content="#07080A">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#11161F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E4ECF5" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Übermensch","operatingSystem":"iOS","applicationCategory":"HealthApplication",
- "description":"A private record for iPhone that compares sleep, food, mood, body and spending on the device and shows the days behind every link.",
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Übermensch","operatingSystem":"iOS 27","applicationCategory":"HealthApplication",
+ "description":"A private journal and tracker for iPhone that compares sleep, food, mood, body and spending on the device and shows the days behind every link.",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Aleksandr Konorev"},
  "image":"https://yobius.github.io/ubermensch-site/img/og-cover.png","url":"https://yobius.github.io/ubermensch-site/"}
 </script>
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#07080A;--panel:#111317;--line:rgba(236,231,217,.14);--ink:#ECE7D9;--dim:rgba(236,231,217,.68);--gold:#FEAC00;--radius:22px}
+:root{
+  color-scheme:dark;
+  --ground:#11161F;--ink:#EAEFF5;--dim:#AEB9C4;--faint:#8993A0;
+  --glass:rgba(34,41,53,.56);--glass-hi:rgba(255,255,255,.08);--hair:rgba(218,223,229,.15);--shadow:rgba(3,6,12,.75);
+  --amber:#FAB72A;--on-amber:#151B24;--link:#FAB72A;
+  --sleep:#5F99ED;--money:#5BBD74;--food:#FF9B50;--body:#EF675C;--mood:#BB79D7;--reading:#50BDC9;--tasks:#BB9679;--labs:#D4BD67;
+  --field:34%;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:light){:root{
+  color-scheme:light;
+  --ground:#E4ECF5;--ink:#151B24;--dim:#474E58;--faint:#5D646F;
+  --glass:rgba(249,252,255,.6);--glass-hi:rgba(255,255,255,.75);--hair:rgba(62,72,88,.18);--shadow:rgba(52,70,98,.38);
+  --link:#8C4A00;
+  --sleep:#3778D7;--money:#2E9E52;--food:#EF852E;--body:#DB423C;--mood:#9F55BE;--reading:#009FAC;--tasks:#99704F;--labs:#B69D3A;
+  --field:46%;
+}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(62vmax 52vmax at 0% 0%,color-mix(in oklab,var(--sleep) var(--field),transparent),transparent 70%),
+  radial-gradient(56vmax 46vmax at 100% 4%,color-mix(in oklab,var(--amber) var(--field),transparent),transparent 70%),
+  radial-gradient(62vmax 52vmax at 100% 100%,color-mix(in oklab,var(--mood) var(--field),transparent),transparent 70%),
+  radial-gradient(50vmax 46vmax at 0% 88%,color-mix(in oklab,var(--money) calc(var(--field) * .7),transparent),transparent 70%),
+  var(--ground)}
 a{color:inherit}
 img,video{display:block;max-width:100%;height:auto}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.12;letter-spacing:-.01em}
-h1{font-size:clamp(40px,6vw,72px)}
-h2{font-size:clamp(30px,4vw,46px);margin:10px 0 18px}
-h3{font-size:24px;margin-bottom:8px}
-em{font-style:italic;color:var(--gold)}
-p.lead{font-size:clamp(18px,2vw,21px);color:var(--dim);max-width:34em}
-header{position:sticky;top:0;z-index:10;background:rgba(7,8,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Playfair Display",serif;font-weight:700;font-size:21px}
-.brand img{width:32px;height:32px;border-radius:8px}
-nav{display:flex;gap:22px;font-size:15px}
-nav a{text-decoration:none;color:var(--dim)}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#0A0A0B;font-weight:800;text-decoration:none;font-size:16px;transition:transform .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.hero{padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 14px}
-.hero small{color:var(--dim);font-size:14px}
-.phone{border-radius:34px;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#141414}
-.hero .phone{max-width:340px;justify-self:center}
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
-.strip .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px}
-section{padding:84px 0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.card p{color:var(--dim)}
-.card .num{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:30px;margin-bottom:6px}
-.demo{display:inline-block;margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--dim);border:1px solid var(--line);padding:2px 8px;border-radius:4px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:start}
-.pair .phone{max-width:330px;justify-self:center}
-.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-.videos figure{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.videos video{width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
-.videos figcaption{padding:14px 18px;color:var(--dim);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-.grid .card h3{font-size:21px}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
-.shots figure{text-align:center}
-.shots figcaption{margin-top:12px;color:var(--dim);font-size:15px}
-.shots .phone{max-width:300px;margin:0 auto}
-.privacy .wrap{display:grid;grid-template-columns:1fr .8fr;gap:48px;align-items:center}
-ul.ticks{list-style:none;margin-top:22px;display:grid;gap:12px}
-ul.ticks li{padding-left:28px;position:relative;color:var(--dim)}
-ul.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:12px;border-radius:3px;background:var(--gold)}
-.pricing{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
-.price{font-family:"Playfair Display",serif;font-size:34px;color:var(--gold);margin:6px 0}
-.final{text-align:center;padding:96px 0}
-.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
-.notify{max-width:520px;scroll-margin-top:110px;margin:44px auto 0;padding-top:30px;border-top:1px solid var(--line)}
-.notify label{display:block;font-family:"Playfair Display",serif;font-size:22px;margin-bottom:14px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left)) 0 max(24px,env(safe-area-inset-right))}
+h1,h2,h3{font-weight:700;letter-spacing:-.022em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.032em;line-height:1.03}
+h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:18px}
+h3{font-size:22px;letter-spacing:-.012em;line-height:1.2;margin-bottom:8px}
+.soft{color:var(--faint)}
+p{text-wrap:pretty}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--dim);max-width:34em;line-height:1.5}
+.kicker{font-size:15px;font-weight:600;color:var(--dim);margin-bottom:18px}
+
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--hair);box-shadow:inset 0 1px 0 var(--glass-hi),0 22px 54px -30px var(--shadow)}
+
+header{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:10;padding-top:10px}
+header .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 8px 0 14px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.brand img{width:32px;height:32px;border-radius:9px}
+nav{display:flex;gap:6px;font-size:15px}
+nav a{text-decoration:none;color:var(--dim);padding:10px 12px;border-radius:999px;transition:color .2s var(--ease),background-color .2s var(--ease)}
+nav a:hover{color:var(--ink);background:var(--glass-hi)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--amber);color:var(--on-amber);font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),filter .2s var(--ease)}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px}
+.btn.quiet{background:var(--glass);color:var(--ink);border:1px solid var(--hair);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+a:focus-visible,.btn:focus-visible,video:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+.shot{aspect-ratio:1320/2868;border-radius:clamp(30px,4.4vw,46px);overflow:hidden;border:1px solid var(--hair);background:#141a24;box-shadow:0 46px 90px -44px var(--shadow)}
+.shot img{width:100%;height:100%;object-fit:cover}
+
+.hero{padding:clamp(40px,7vw,84px) 0 clamp(48px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 16px}
+.hero small{color:var(--dim);font-size:14.5px}
+.hero small a{color:var(--link)}
+.pairing{position:relative;max-width:400px;margin:0 auto;width:100%;padding-right:20%}
+.pairing .shot.back{position:absolute;right:0;top:9%;width:62%;opacity:.92;z-index:-1}
+
+.facts{padding:0 0 clamp(40px,6vw,72px)}
+.facts ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--dim)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,var(--amber))}
+
+section{padding:clamp(60px,9vw,112px) 0}
+.split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,6vw,84px);align-items:center}
+.split.flip{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+.split.flip .figure{order:2}
+.split .shot{max-width:340px;width:100%;margin:0 auto}
+.split p+p{margin-top:14px}
+.split .copy p{color:var(--dim);max-width:33em}
+
+ol.steps{list-style:none;counter-reset:step;margin-top:34px;display:grid;gap:30px}
+ol.steps li{counter-increment:step;display:grid;grid-template-columns:54px 1fr;column-gap:6px}
+ol.steps li::before{content:counter(step);font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--faint);font-variant-numeric:tabular-nums}
+ol.steps p{color:var(--dim);max-width:33em}
+.demo{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--faint);border:1px solid var(--hair);padding:2px 9px;border-radius:999px}
+blockquote{margin:14px 0 4px;padding:16px 18px;border-radius:20px;font-size:17px;line-height:1.45;color:var(--ink)}
+blockquote b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+
+.split.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,28px);max-width:600px;margin:0 auto;align-items:start}
+.split .duo .shot{max-width:none}
+.duo .shot:last-child{margin-top:16%}
+
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,24px);margin-top:36px}
+.videos figure{border-radius:28px;overflow:hidden}
+.videos video{width:100%;aspect-ratio:9/16;background:#0b0f16;object-fit:cover}
+.videos figcaption{padding:14px 18px 16px;color:var(--dim);font-size:15px;line-height:1.4}
+
+dl.inside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,84px);row-gap:30px;margin-top:38px}
+dl.inside dt{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:-.012em;margin-bottom:6px}
+dl.inside dd{color:var(--dim);max-width:31em}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:clamp(44px,6vw,72px)}
+.shots figcaption{margin-top:14px;text-align:center;color:var(--dim);font-size:15px}
+.shots figure:nth-child(2){margin-top:8%}
+
+ul.ticks{list-style:none;margin-top:24px;display:grid;gap:12px}
+ul.ticks li{padding-left:26px;position:relative;color:var(--dim)}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:.52em;width:11px;height:6px;border-left:2px solid var(--link);border-bottom:2px solid var(--link);transform:rotate(-45deg)}
+.textlink{color:var(--link);display:inline-block;padding:12px 4px;margin:10px -4px -12px}
+
+.pricing{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(14px,2.2vw,24px);margin-top:36px}
+.plan{border-radius:30px;padding:clamp(24px,3vw,34px)}
+.plan p{color:var(--dim)}
+.price{font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1.1;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.price span{font-size:18px;font-weight:600;letter-spacing:0;color:var(--dim)}
+.fine{margin-top:16px;color:var(--faint);font-size:14px}
+
+.final{text-align:center}
+.final .lead{margin:0 auto}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.notify{max-width:560px;scroll-margin-top:110px;margin:48px auto 0;padding:clamp(22px,3vw,30px);border-radius:30px;text-align:left}
+.notify label{display:block;font-size:20px;font-weight:700;letter-spacing:-.012em;margin-bottom:14px}
 .notify .field{display:flex;gap:10px}
-.notify input{flex:1;min-width:0;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
-.notify input::placeholder{color:rgba(236,231,217,.5)}
-.notify input:focus-visible,.notify button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.notify button{border:0;cursor:pointer;font-family:inherit}
+.notify input{flex:1;min-width:0;min-height:50px;padding:0 20px;border-radius:999px;border:1px solid var(--hair);background:color-mix(in oklab,var(--ground) 60%,transparent);color:var(--ink);font:inherit;font-size:16px}
+.notify input::placeholder{color:var(--faint)}
 .notify button:disabled{opacity:.6;cursor:default;transform:none}
 .notify .note{margin-top:14px;color:var(--dim);font-size:14px}
-.notify .note a{color:var(--ink)}
+.notify .note a{color:var(--link)}
 .notify.done .field{display:none}
 .notify.done .note{color:var(--ink);font-size:17px}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{color:var(--dim)}
-.steps .card,.grid .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0}
-.grid{grid-template-columns:1fr 1fr;column-gap:56px;row-gap:34px}
-a:focus-visible,.btn:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.brand{min-height:44px}
-footer a,.privacy p a{display:inline-block;padding:12px 4px;margin:-12px -4px}
+
+footer{padding:34px 0 max(34px,env(safe-area-inset-bottom));color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--hair);padding-top:26px}
+footer a{color:var(--dim);display:inline-block;padding:12px 4px;margin:-12px -4px}
+
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
 @media (max-width:900px){
- .notify .field{flex-direction:column}
- nav{display:none}
- .hero .wrap,.privacy .wrap,.pair{grid-template-columns:1fr}
- .steps,.videos,.grid,.shots,.pricing{grid-template-columns:1fr}
- .hero{padding-top:44px}
- section{padding:64px 0}
+  nav{display:none}
+  .hero .wrap,.split,.split.flip,.split.pair,.pricing{grid-template-columns:1fr}
+  .split .figure,.split.flip .figure{order:2}
+  .pairing{max-width:340px}
+  dl.inside{grid-template-columns:1fr}
+  .videos{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
+  .shots{grid-template-columns:1fr;max-width:300px;margin-left:auto;margin-right:auto}
+  .shots figure:nth-child(2){margin-top:0}
+  .notify .field{flex-direction:column}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,nav a{transition:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/icon-512.png" alt="" width="32" height="32">Übermensch</a>
-    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a></nav>
-    <a class="btn" href="https://testflight.apple.com/join/9QZJaVgk">Join the beta</a>
+    <div class="bar glass">
+      <a class="brand" href="#top"><img src="img/icon-512.png" alt="" width="32" height="32">Übermensch</a>
+      <nav aria-label="Sections"><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a></nav>
+      <a class="btn small" href="https://testflight.apple.com/join/9QZJaVgk">Join the beta</a>
+    </div>
   </div>
 </header>
 
@@ -130,84 +200,108 @@ footer a,.privacy p a{display:inline-block;padding:12px 4px;margin:-12px -4px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="mono">A private record for iPhone</p>
-      <h1>Find what actually moves your <em>sleep, mood and money.</em></h1>
-      <p class="lead" style="margin-top:22px">Log your day in plain words. Übermensch compares sleep, food, mood, body and spending on your iPhone and shows the days behind every link it finds.</p>
+      <p class="kicker">A private record for iPhone</p>
+      <h1>Find what actually moves your <span class="soft">sleep, mood and money.</span></h1>
+      <p class="lead" style="margin-top:24px">Log your day in plain words. Übermensch compares sleep, food, mood, body and spending on your iPhone and shows the days behind every link it finds.</p>
       <div class="ctas">
         <a class="btn" href="https://testflight.apple.com/join/9QZJaVgk">Try the TestFlight beta</a>
-        <a class="btn ghost" href="#videos">Watch 30 seconds</a>
+        <a class="btn quiet" href="#videos">Watch 30 seconds</a>
       </div>
       <small>On the App Store in December. No account, no ads. <a href="#notify">Get an email when it's out.</a></small>
     </div>
-    <div class="phone"><img src="img/pulse.jpg" width="630" height="1368" alt="The Pulse screen: a link found in the records, with a chart and a question to rule out another cause"></div>
+    <div class="pairing">
+      <div class="shot"><img src="img/pulse.jpg" width="660" height="1434" fetchpriority="high" alt="The Pulse screen: a link found in the records, with the size of the effect, two bars and a line from the journal"></div>
+      <div class="shot back" aria-hidden="true"><img src="img/map.jpg" width="660" height="1434" alt=""></div>
+    </div>
   </div>
 </section>
 
-<div class="strip"><div class="wrap">
-  <span class="mono">No account</span><span class="mono">No server of our own</span><span class="mono">No ads</span><span class="mono">App Store label: Data Not Collected</span>
+<div class="facts"><div class="wrap">
+  <ul>
+    <li class="glass"><i class="dot" style="--c:var(--sleep)"></i>No account</li>
+    <li class="glass"><i class="dot" style="--c:var(--money)"></i>No server of our own</li>
+    <li class="glass"><i class="dot" style="--c:var(--food)"></i>No ads</li>
+    <li class="glass"><i class="dot" style="--c:var(--mood)"></i>App Store label: Data Not Collected</li>
+  </ul>
 </div></div>
 
 <section id="how">
-  <div class="wrap">
-    <p class="mono">How it works</p>
-    <h2>Your records, compared. <em>With receipts.</em></h2>
-    <div class="steps">
-      <div class="card"><div class="num">1</div><h3>Log the way you talk</h3><p>One sentence can become several records: hours of sleep, a mood, an expense. Nothing is saved until you confirm. Apple Health can fill in the rest.</p></div>
-      <div class="card"><div class="num">2</div><h3>It finds links, with the days behind them</h3><p>On the lowest-mood days, daily spending ran $113 higher: 17 such days against 64 others. Every link comes in your own units, as a hypothesis, not a verdict.</p><span class="demo">DEMO DATA</span></div>
-      <div class="card"><div class="num">3</div><h3>It checks itself</h3><p>It asks one question to rule out another cause, keeps every claim on the record and counts how often its predictions came true. Any link can become a 20-day check: ten days with, ten without, drawn at random.</p></div>
-    </div>
-    <div class="pair">
-      <figure class="phone"><img src="img/claims.jpg" width="630" height="1368" loading="lazy" alt="Claims on the record: a link confirmed on 26 new days, called 8 of 10 against about 28% by chance"></figure>
-      <div class="card" style="align-self:center">
-        <p class="mono">Claims on the record</p>
-        <h3 style="margin-top:10px">Called 8 of 10. Chance alone: about 28%.</h3>
-        <p>Before it has enough days, it says nothing at all. After that, every claim stays on the record with its sample size and standing, and you can replay the search that found it.</p>
-        <span class="demo">DEMO DATA</span>
-      </div>
+  <div class="wrap split">
+    <figure class="figure reveal"><div class="shot"><img src="img/link.jpg" width="660" height="1434" loading="lazy" alt="The evidence screen of a link: the effect, two averages and each day as its own bar"></div></figure>
+    <div class="copy">
+      <h2>Your records, compared. <span class="soft">With receipts.</span></h2>
+      <ol class="steps">
+        <li><div><h3>Log the way you talk</h3><p>One sentence can become several records: hours of sleep, a mood, an expense. Nothing is saved until you confirm. Apple Health can fill in the rest.</p></div></li>
+        <li><div><h3>It finds links, with the days behind them</h3>
+          <blockquote class="glass"><b>+4.3 bpm</b>After your days with the highest eating window (over 11.9 h), resting heart rate averaged 4.3 bpm higher — 29 such days against 60 others.</blockquote>
+          <p>Every link comes in your own units, as a hypothesis, not a verdict. Tap it and the days are listed one by one.</p><span class="demo">Demo data</span></div></li>
+        <li><div><h3>It checks itself</h3><p>It asks one question to rule out another cause, keeps every claim on the record and counts how often its predictions came true. Any link can become a 20-day check: days with and days without, drawn at random.</p></div></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section id="videos" style="background:linear-gradient(180deg,transparent,rgba(254,172,0,.04),transparent)">
+<section id="before">
+  <div class="wrap split flip">
+    <div class="copy">
+      <h2>What came before <span class="soft">the bad day.</span></h2>
+      <p>Give a migraine, a quarrel or a sleepless night a name and mark it with one tap. From the fifth mark the app reads the days before it against your other days and tells you what repeats.</p>
+      <p>The mark takes a second: a button in Control Center, on the Lock Screen or on Apple Watch, without opening the app.</p>
+    </div>
+    <figure class="figure reveal"><div class="shot"><img src="img/event.jpg" width="660" height="1434" loading="lazy" alt="An event the user named, with what repeated in the days before it"></div></figure>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap split pair">
+    <figure class="figure reveal"><div class="duo">
+      <div class="shot"><img src="img/chat.jpg" width="660" height="1434" loading="lazy" alt="A question to bibliotheca about coffee and sleep, answered from the records"></div>
+      <div class="shot"><img src="img/search.jpg" width="660" height="1434" loading="lazy" alt="One search across the journal, food, spending and events"></div>
+    </div></figure>
+    <div class="copy">
+      <h2>Ask your own records. <span class="soft">Get your own numbers.</span></h2>
+      <p>Bibliotheca, the in-app AI, runs on Apple Intelligence on the device. It looks up the exact numbers first, so the answer comes from your records, not from a guess. It does not flatter or invent.</p>
+      <p>One search field looks through everything you have logged: the journal, food, spending, tasks, events and the observations themselves.</p>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
   <div class="wrap">
-    <p class="mono">In 30 seconds</p>
-    <h2>Three ways to <em>meet it</em></h2>
+    <h2>Three ways to meet it <span class="soft">in 30 seconds.</span></h2>
     <div class="videos">
-      <figure><video controls playsinline preload="none" poster="video/ad02-poster.jpg"><source src="video/ad02.mp4" type="video/mp4"></video><figcaption>Day 3 of the apocalypse. One app still answers.</figcaption></figure>
-      <figure><video controls playsinline preload="none" poster="video/ad05-poster.jpg"><source src="video/ad05.mp4" type="video/mp4"></video><figcaption>14 tracking apps. 14 logins. Delete 13.</figcaption></figure>
-      <figure><video controls playsinline preload="none" poster="video/ad21-poster.jpg"><source src="video/ad21.mp4" type="video/mp4"></video><figcaption>If the app is free, you're the product.</figcaption></figure>
+      <figure class="glass"><video controls playsinline preload="none" poster="video/ad02-poster.jpg"><source src="video/ad02.mp4" type="video/mp4"></video><figcaption>Day 3 of the apocalypse. One app still answers.</figcaption></figure>
+      <figure class="glass"><video controls playsinline preload="none" poster="video/ad05-poster.jpg"><source src="video/ad05.mp4" type="video/mp4"></video><figcaption>14 tracking apps. 14 logins. Delete 13.</figcaption></figure>
+      <figure class="glass"><video controls playsinline preload="none" poster="video/ad21-poster.jpg"><source src="video/ad21.mp4" type="video/mp4"></video><figcaption>If the app is free, you're the product.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="features">
+<section id="inside">
   <div class="wrap">
-    <p class="mono">What's inside</p>
-    <h2>One record for the <em>whole day</em></h2>
-    <div class="grid">
-      <div class="card"><h3>Body map</h3><p>Tap where it feels off: sharp, dull, strong. Add blood pressure, resting pulse or HRV right there.</p></div>
-      <div class="card"><h3>Food, offline</h3><p>7,973 foods and 2.8 million barcodes in a database on the phone. Or describe the meal in words and get an estimate.</p></div>
-      <div class="card"><h3>Money, typed by hand</h3><p>No bank login. Subscriptions and rent wait for your confirmation before they count.</p></div>
-      <div class="card"><h3>A journal that notices</h3><p>The app reads your journal on the phone and offers turns of thought from your own entries as hypotheses.</p></div>
-      <div class="card"><h3>Practices without points</h3><p>54 practices with instructions. A skill moves through six positions, from unseen to passing on. No XP, no badges.</p></div>
-      <div class="card"><h3>Labs and the doctor</h3><p>Lab results against their ranges, and questions to bring to your doctor. No diagnosis, no advice.</p></div>
-      <div class="card"><h3>Life in chapters</h3><p>Moves, jobs, relationships, losses: the weeks after are read against the weeks before, and a change is named only when it beats chance.</p></div>
-      <div class="card"><h3>A library for bad days</h3><p>23 public-domain manuals, from field medicine to bread and soap, answered by the AI on the phone. After a one-time model download, it works in airplane mode too.</p></div>
-      <div class="card"><h3>Ask your own records</h3><p>Bibliotheca, the in-app AI, runs on Apple Intelligence on the device. It does not flatter or invent.</p></div>
-    </div>
+    <h2>One record <span class="soft">for the whole day.</span></h2>
+    <dl class="inside">
+      <div><dt><i class="dot" style="--c:var(--body)"></i>Body map</dt><dd>Tap where it feels off: sharp, dull, strong. Add blood pressure, resting pulse or HRV right there.</dd></div>
+      <div><dt><i class="dot" style="--c:var(--food)"></i>Food, offline</dt><dd>7,973 foods and 2.8 million barcodes in a database on the phone. Or take a photo of the meal, or describe it in words, and get an estimate.</dd></div>
+      <div><dt><i class="dot" style="--c:var(--money)"></i>Money, typed by hand</dt><dd>No bank login. Subscriptions and rent wait for your confirmation before they count.</dd></div>
+      <div><dt><i class="dot" style="--c:var(--mood)"></i>A journal that notices</dt><dd>The app reads your journal on the phone and offers turns of thought from your own entries as hypotheses.</dd></div>
+      <div><dt><i class="dot" style="--c:var(--sleep)"></i>Life in chapters</dt><dd>Moves, jobs, relationships, losses: the weeks after are read against the weeks before, and a change is named only when it beats chance.</dd></div>
+      <div><dt><i class="dot" style="--c:var(--tasks)"></i>Decisions and letters</dt><dd>Write down a decision and how sure you are, and see later how well your confidence holds up. Seal a letter to yourself: it opens next to your numbers from then and now.</dd></div>
+      <div><dt><i class="dot" style="--c:var(--labs)"></i>Labs and the doctor</dt><dd>Lab results against their ranges, and questions to bring to your doctor. No diagnosis, no advice.</dd></div>
+      <div><dt><i class="dot" style="--c:var(--reading)"></i>Practices without points</dt><dd>54 practices with instructions, and 23 public-domain manuals for bad days, from field medicine to bread and soap. A skill moves through six positions. No XP, no badges.</dd></div>
+    </dl>
     <div class="shots">
-      <figure><div class="phone"><img src="img/body.jpg" width="630" height="1368" loading="lazy" alt="Body map: choosing a sensation in the chest"></div><figcaption>Body map</figcaption></figure>
-      <figure><div class="phone"><img src="img/mastery.jpg" width="630" height="1368" loading="lazy" alt="A practice with six positions of mastery and signs you are there"></div><figcaption>Six positions, no points</figcaption></figure>
-      <figure><div class="phone"><img src="img/library.jpg" width="630" height="1368" loading="lazy" alt="Library with practices such as a pedal generator and charging a phone off-grid"></div><figcaption>The library, offline</figcaption></figure>
+      <figure class="reveal"><div class="shot"><img src="img/ledger.jpg" width="660" height="1434" loading="lazy" alt="The Ledger: body, sleep, energy, money, tasks and reading, each in its own color"></div><figcaption>Every area under one roof</figcaption></figure>
+      <figure class="reveal"><div class="shot"><img src="img/body.jpg" width="660" height="1434" loading="lazy" alt="Body: weight, sleep, resting pulse and blood pressure over 30 days, with the body map below"></div><figcaption>The body, as a map</figcaption></figure>
+      <figure class="reveal"><div class="shot"><img src="img/line.jpg" width="660" height="1434" loading="lazy" alt="One typed line turned into three entries: sleep 5 hours, mood 2 of 5 and a 38 dollar cab fare, each with a switch"></div><figcaption>One line, three entries</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="privacy" class="privacy">
-  <div class="wrap">
-    <div>
-      <p class="mono">Privacy</p>
-      <h2>Local-first <em>by design</em></h2>
+<section id="privacy">
+  <div class="wrap split flip">
+    <div class="copy">
+      <h2>Local-first <span class="soft">by design.</span></h2>
       <p class="lead">Your records are stored on your iPhone. There is no account, no server sync and no analytics.</p>
       <ul class="ticks">
         <li>The AI runs on the device by default. Private Cloud Compute stays off until you turn it on.</li>
@@ -215,30 +309,29 @@ footer a,.privacy p a{display:inline-block;padding:12px 4px;margin:-12px -4px}
         <li>Export to Markdown, JSON or a full copy whenever you like.</li>
         <li>Delete all data from Privacy &amp; Data whenever you are done.</li>
       </ul>
-      <p style="margin-top:22px"><a href="https://yobius.github.io/ubermensch-privacy/">Read the privacy policy</a></p>
+      <a class="textlink" href="https://yobius.github.io/ubermensch-privacy/">Read the privacy policy</a>
     </div>
-    <div class="phone" style="max-width:330px;justify-self:center"><img src="img/privacy.jpg" width="630" height="1368" loading="lazy" alt="Privacy and Data screen: local-first by design"></div>
+    <figure class="figure reveal"><div class="shot"><img src="img/privacy.jpg" width="660" height="1434" loading="lazy" alt="Privacy and Data screen: local-first by design"></div></figure>
   </div>
 </section>
 
 <section id="pricing">
   <div class="wrap">
-    <p class="mono">Pricing</p>
-    <h2>It costs money. <em>On purpose.</em></h2>
+    <h2>It costs money. <span class="soft">On purpose.</span></h2>
     <div class="pricing">
-      <div class="card"><h3>Free</h3><div class="price">$0</div><p>Logging, the timeline, Apple Health, practices and the library, the AI dialogue, data export, and the first hypothesis with its evidence.</p></div>
-      <div class="card"><h3>Pro</h3><div class="price">$9.99<span style="font-size:18px;color:var(--dim)"> / month</span></div><p>Or $49.99 a year with two weeks free, or $99.99 once. Adds every hypothesis on the record, the evidence behind each, weekly and monthly reviews, 20-day checks and printable sheets.</p></div>
+      <div class="plan glass"><h3>Free</h3><div class="price">$0</div><p>Logging, the timeline, Apple Health, events, decisions and letters, search, practices and the library, the AI chat, data export, and the first hypothesis with its evidence.</p></div>
+      <div class="plan glass"><h3>Pro</h3><div class="price">$9.99<span> / month</span></div><p>Or $49.99 a year with two weeks free, or $99.99 once. Adds every hypothesis on the record, the evidence behind each, weekly and monthly reviews, 20-day checks, a manual of you, and printable sheets for your doctor, your therapist and your year.</p></div>
     </div>
-    <p style="margin-top:16px;color:var(--dim);font-size:14px">Prices in US dollars. The App Store shows your country's price, with local taxes included where they apply.</p>
+    <p class="fine">Prices in US dollars. The App Store shows your country's price, with local taxes included where they apply.</p>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
-    <h2>On the App Store <em>in December.</em></h2>
-    <p class="lead" style="margin:0 auto">Until then, the beta is open on TestFlight.</p>
+    <h2>On the App Store <span class="soft">in December.</span></h2>
+    <p class="lead">Until then, the beta is open on TestFlight.</p>
     <div class="ctas"><a class="btn" href="https://testflight.apple.com/join/9QZJaVgk">Join the beta</a></div>
-    <form class="notify" id="notify" action="https://docs.google.com/forms/d/e/1FAIpQLSfskz0cNseb09w2aTS5VYMbiJXrvbl3Baix4ld6V-7LPCyocA/formResponse" method="POST">
+    <form class="notify glass" id="notify" action="https://docs.google.com/forms/d/e/1FAIpQLSfskz0cNseb09w2aTS5VYMbiJXrvbl3Baix4ld6V-7LPCyocA/formResponse" method="POST">
       <label for="notify-email">Get an email when it's out</label>
       <div class="field">
         <input id="notify-email" name="entry.1027140175" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="notify-note">
@@ -270,6 +363,12 @@ document.getElementById('notify').addEventListener('submit', async e => {
     note.textContent = "That didn't go through. Check your connection and try again.";
   }
 });
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
 </script>
 </body>
 </html>
